@@ -137,7 +137,7 @@ export async function generateAIVerdict({ atsResult, jobRole, resumeText, apiKey
     return parseStructuredResponse(rawResponse);
   } catch (error) {
     const responseTime = Date.now() - startTime;
-    console.error("❌ AI Verdict Generation Failed:", {
+    console.error("❌ AI Verdict Generation Failed: ", {
       message: error.message,
       time: `${responseTime}ms`,
       stack: error.stack,
