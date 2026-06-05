@@ -76,11 +76,18 @@ export const resumeParser = ({ text, source }) => {
 
   let processedText = cleanText;
   for (const heading of potentialHeadingsInsert) {
-    // Escape special regex chars
-    const escapedHeading = heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const regex = new RegExp(`\\b${escapedHeading}\\b`, "gi");
-    processedText = processedText.replace(regex, "\n" + heading + "\n");
-  }
+  const escapedHeading = heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  const regex = new RegExp(
+    `(^|\\n)\\s*${escapedHeading}\\s*(\\n|$)`,
+    "gim",
+  );
+
+  processedText = processedText.replace(
+    regex,
+    `\n${heading}\n`,
+  );
+}
 
   //- 7. Line Structuring
 

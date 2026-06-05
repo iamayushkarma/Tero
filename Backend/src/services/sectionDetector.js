@@ -81,39 +81,63 @@ function normalizeHeading(line) {
   }
 
   return line
-    .toLowerCase()
-    .trim()
-    .replace(NORMALIZATION_CONFIG.charactersToRemove, "")
-    .replace(NORMALIZATION_CONFIG.whitespacePattern, " ")
-    .trim();
+  .toLowerCase()
+  .trim()
+  .replace(/[:\-–—]/g, "")
+  .replace(NORMALIZATION_CONFIG.charactersToRemove, "")
+  .replace(NORMALIZATION_CONFIG.whitespacePattern, " ")
+  .trim();
 }
 
+// function isLikelyHeading(line) {
+//   const trimmed = line.trim();
+
+//   // Empty lines are not headings
+//   if (!trimmed) {
+//     return false;
+//   }
+
+//   // Very long lines are likely content, not headings
+//   if (trimmed.length > NORMALIZATION_CONFIG.maxHeadingLength) {
+//     return false;
+//   }
+
+//   // Very short lines (1-2 chars) are unlikely to be headings
+//   if (trimmed.length < 3) {
+//     return false;
+//   }
+
+//   // Check for heading-like characteristics (more strict)
+//   const hasAllCaps =
+//     trimmed === trimmed.toUpperCase() && /[A-Z]/.test(trimmed) && trimmed.length > 3;
+//   const hasColonOrDash = /[:\-–—]/.test(trimmed) && trimmed.length > 5;
+//   const isReasonableLength = trimmed.length >= 4 && trimmed.length <= 40;
+
+//   // Must have at least one strong heading indicator
+//   return (hasAllCaps || hasColonOrDash) && isReasonableLength;
+// }
 function isLikelyHeading(line) {
   const trimmed = line.trim();
 
-  // Empty lines are not headings
-  if (!trimmed) {
-    return false;
-  }
+  if (!trimmed) return false;
 
-  // Very long lines are likely content, not headings
-  if (trimmed.length > NORMALIZATION_CONFIG.maxHeadingLength) {
-    return false;
-  }
+  if (trimmed.length > 40) return false;
 
-  // Very short lines (1-2 chars) are unlikely to be headings
-  if (trimmed.length < 3) {
-    return false;
-  }
-
-  // Check for heading-like characteristics (more strict)
   const hasAllCaps =
-    trimmed === trimmed.toUpperCase() && /[A-Z]/.test(trimmed) && trimmed.length > 3;
-  const hasColonOrDash = /[:\-–—]/.test(trimmed) && trimmed.length > 5;
-  const isReasonableLength = trimmed.length >= 4 && trimmed.length <= 40;
+    trimmed === trimmed.toUpperCase() &&
+    /[A-Z]/.test(trimmed);
 
-  // Must have at least one strong heading indicator
-  return (hasAllCaps || hasColonOrDash) && isReasonableLength;
+  const hasColonOrDash =
+    /[:\-–—]/.test(trimmed);
+
+  const titleCaseHeading =
+    /^[A-Z][A-Za-z\s&]+$/.test(trimmed);
+
+  return (
+    hasAllCaps ||
+    hasColonOrDash ||
+    titleCaseHeading
+  );
 }
 function isLikelyContactInfo(line) {
   const trimmed = line.trim().toLowerCase();
