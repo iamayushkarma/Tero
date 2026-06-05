@@ -299,7 +299,7 @@ function shouldStopCurrentSection(
   }
 
   // Stop if we encounter another likely heading (section boundary)
-  if (isLikelyHeading(currentLine) && linesSinceLastHeading > 2) {
+  if (isLikelyHeading(currentLine) && linesSinceLastHeading > 2 && sectionLength > 5) {
     return true;
   }
 
@@ -533,7 +533,8 @@ function findSectionContentByKeywords(lines, sectionConfig) {
     const lineLower = line.toLowerCase();
     // Check if line contains at least two keywords relevant to this section
     const matchingKeywords = sectionKeywords.filter((keyword) => lineLower.includes(keyword));
-    if (matchingKeywords.length >= 2) {
+    const threshold = sectionConfig.key === "experience" ? 1 : 2;
+    if (matchingKeywords.length >= threshold) {
       contentLines.push(line);
     }
   }

@@ -149,11 +149,14 @@ export const resumeParser = ({ text, source }) => {
     const endsSentence = /[.!?:]$/.test(trimmed);
     const isPotentialHeading = potentialHeadings.has(trimmed.toLowerCase());
 
+    const isBufferAPotentialHeading = potentialHeadings.has(buffer.toLowerCase().trim());
+
     if (
       buffer &&
       !isBullet &&
       !isHeading &&
       !isPotentialHeading &&
+      !isBufferAPotentialHeading &&
       trimmed.length < 60 &&
       !endsSentence
     ) {

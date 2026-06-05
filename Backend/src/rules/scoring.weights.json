@@ -108,14 +108,14 @@
     }
   },
   "experienceSignals": {
-    "actionVerbThresholds": {
-      "outstanding": 15,
-      "excellent": 12,
-      "good": 8,
-      "adequate": 5,
-      "few": 2,
-      "minimal": 0
-    },
+   "actionVerbThresholds": {
+    "outstanding": 12,
+    "excellent": 7,
+    "good": 5,
+    "adequate": 3,
+    "few": 1,
+    "minimal": 0
+  },
     "quantifiedThresholds": {
       "outstanding": 6,
       "excellent": 4,
